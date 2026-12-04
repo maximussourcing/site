@@ -15,7 +15,7 @@
   --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --track: 0.08em;
   --wrap: 1180px;
-  --gutter: 24px;
+  --gutter: clamp(28px, 6vw, 88px);
   --radius: 4px;
 }
 
@@ -34,7 +34,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.15; font-weight: 700; text-wrap: bala
 p { margin: 0 0 1em; }
 :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
 
-.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 .eyebrow {
   font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
   color: var(--slate); margin: 0 0 18px;
@@ -278,6 +278,7 @@ ol.process { margin: 0; padding: 0; }
 .page-hero .ridge { position: absolute; inset: auto 0 0 0; width: 100%; pointer-events: none; }
 
 .catalog { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; padding-block: 80px 112px; }
+.catalog > * { min-width: 0; }
 .toc { position: sticky; top: 108px; align-self: start; font-size: 14px; }
 .toc p { font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--slate); margin-bottom: 14px; }
 .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
@@ -323,7 +324,7 @@ tbody tr:hover td { background: var(--stone); }
   .toc a:hover, .toc a.active { border-color: var(--gold); }
 }
 @media (max-width: 860px) {
-  :root { --gutter: 20px; }
+  :root { --gutter: 28px; }
   .nav-toggle { display: block; }
   .nav {
     position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
