@@ -378,3 +378,41 @@ tbody tr:hover td { background: var(--stone); }
   .page-hero .hero-stats { margin-top: 48px; }
   .cta-band { padding-block: 64px; }
 }
+
+/* ---------- Team ---------- */
+.member { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 72px; align-items: start; }
+.member-photo { position: sticky; top: 112px; background: var(--stone); border-radius: var(--radius); overflow: hidden; }
+.member-photo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--gold); }
+.member-photo img { width: 100%; height: auto; aspect-ratio: 438 / 500; object-fit: cover; }
+.member-role { font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.member h2 { font-size: clamp(32px, 4vw, 46px); letter-spacing: -0.01em; }
+.member-creds { font-size: 15px; font-weight: 600; letter-spacing: 0.08em; color: var(--slate); margin: 12px 0 32px; }
+.member-bio { max-width: 68ch; }
+.member-bio p { color: var(--navy); font-size: 16.5px; line-height: 1.75; margin-bottom: 1.1em; }
+.member-bio p:first-child { font-size: 19px; line-height: 1.6; color: var(--navy); }
+.member-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 36px 0 28px; border-top: 1px solid var(--line); }
+.member-facts div { padding: 18px 20px 18px 0; border-bottom: 1px solid var(--line); }
+.member-facts div:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
+.member-facts dt { font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--slate); margin-bottom: 6px; }
+.member-facts dd { margin: 0; font-size: 17px; font-weight: 700; }
+.nav a { white-space: nowrap; }
+@media (max-width: 1080px) {
+  .nav-toggle { display: block; }
+  .nav {
+    position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--navy); border-bottom: 1px solid var(--line-dark); padding: 8px var(--gutter) 24px;
+    display: none;
+  }
+  .nav.open { display: flex; }
+  .nav a { padding: 16px 0; border-bottom: 1px solid var(--line-dark); }
+  .nav .btn { margin-top: 18px; justify-content: center; padding: 16px; }
+}
+@media (max-width: 860px) {
+  .member { grid-template-columns: 1fr; gap: 36px; }
+  .member-photo { position: relative; top: 0; max-width: 320px; }
+}
+@media (max-width: 560px) {
+  .member-facts { grid-template-columns: 1fr; }
+  .member-facts div:nth-child(even) { padding-left: 0; border-left: 0; }
+  .member-bio p:first-child { font-size: 17px; }
+}
